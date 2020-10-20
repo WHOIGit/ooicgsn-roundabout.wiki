@@ -83,25 +83,7 @@ By default, the RDB API doesn't load any nested data for related resources. This
         "note": "",
         "user_defined_fields": [
             "http://localhost:8000/api/v1/user-defined-fields/fields/18/",
-            "http://localhost:8000/api/v1/user-defined-fields/fields/20/",
-            "http://localhost:8000/api/v1/user-defined-fields/fields/21/",
-            "http://localhost:8000/api/v1/user-defined-fields/fields/17/",
-            "http://localhost:8000/api/v1/user-defined-fields/fields/13/",
-            "http://localhost:8000/api/v1/user-defined-fields/fields/22/",
-            "http://localhost:8000/api/v1/user-defined-fields/fields/19/",
-            "http://localhost:8000/api/v1/user-defined-fields/fields/4/",
-            "http://localhost:8000/api/v1/user-defined-fields/fields/6/",
-            "http://localhost:8000/api/v1/user-defined-fields/fields/5/",
-            "http://localhost:8000/api/v1/user-defined-fields/fields/12/",
-            "http://localhost:8000/api/v1/user-defined-fields/fields/14/",
-            "http://localhost:8000/api/v1/user-defined-fields/fields/25/",
-            "http://localhost:8000/api/v1/user-defined-fields/fields/24/",
-            "http://localhost:8000/api/v1/user-defined-fields/fields/23/",
-            "http://localhost:8000/api/v1/user-defined-fields/fields/26/",
-            "http://localhost:8000/api/v1/user-defined-fields/fields/28/",
-            "http://localhost:8000/api/v1/user-defined-fields/fields/15/",
-            "http://localhost:8000/api/v1/user-defined-fields/fields/10/",
-            "http://localhost:8000/api/v1/user-defined-fields/fields/11/"
+            "http://localhost:8000/api/v1/user-defined-fields/fields/20/"
         ],
         "cal_dec_places": 0,
         "coefficient_name_events": [],
@@ -157,5 +139,5 @@ You can use dot notation to expand deeply nested resources as well:
             "children": [
                 "http://localhost:8000/api/v1/part-templates/part-types/6/"
             ],
-       }....
+       }...
 ```
