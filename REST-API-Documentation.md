@@ -16,10 +16,16 @@ There are two ways to authenticate to the RDB API.
 2. Token authentication. All registered RDB users can get a Token to access the API. You can access this token through your user profile in the RDB web site, or by making a direct request to the server. The API will return a JSON response with your token when valid `username` and `password` fields are POSTed to this endpoint using form data or JSON:
 `https://your-rdb-domain.com/api/v1/api-token-auth/`
 
-### Root endpoint
+For clients to authenticate, the token key should be included in the `Authorization` HTTP header. The key should be prefixed by the string literal "Token", with whitespace separating the two strings. For example:
+
+`Authorization: Token 9944b09199c62bcf9418ad846dd0e4bbdfc6ee4b`
+
+### Root endpoint and browsable API
 You can issue a GET request to the root endpoint to get links to all the resource categories that the API supports:
 
-`$ curl https://your-rdb-domain.com/api/v1/`
+`https://your-rdb-domain.com/api/v1/`
+
+If you access the API root in a web browser, you will get an HTML version of the API that you can browse through using the hypermedia links for all resources. This is an excellent way to learn how the API works.
 
 ### Hyperlinked resources
 The RDB API is a "hypermedia" API. This means that all resources will have a `url` property that contains the URL for its endpoint, and all related fields will also contain a `url` property with links to all related resources. These are meant to provide explicit URLs so that API clients don't need to construct URLs on their own, and to make the API much easier to navigate and use.
