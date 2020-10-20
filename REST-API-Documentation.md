@@ -2,8 +2,8 @@
 
 ### Current Version: v1
 
-The RDB Rest API is versioned, all requests to the API follow this structure:
-`https://your-rdb-domain.com/api/v1/`
+The RDB REST API is versioned, all requests to the API follow this structure:
+`https://your-rdb-domain.com/api/v1/`. The API is available as of RDB v1.6.
 
 ### Schema
 
@@ -20,12 +20,15 @@ For clients to authenticate, the token key should be included in the `Authorizat
 
 `Authorization: Token 9944b09199c62bcf9418ad846dd0e4bbdfc6ee4b`
 
+Python Requests library ex:
+`r = requests.get('https://your-rdb-domain.com/api/v1/', headers={'Authorization': 'Token 9944b09199c62bcf9418ad846dd0e4bbdfc6ee4b'})`
+
 ### Root endpoint and browsable API
 You can issue a GET request to the root endpoint to get links to all the resource categories that the API supports:
 
 `https://your-rdb-domain.com/api/v1/`
 
-If you access the API root in a web browser, you will get an HTML version of the API that you can browse through using the hypermedia links for all resources. This is an excellent way to learn how the API works.
+If you access the API root in a web browser, you will get an HTML version of the API that you can browse through by using the hypermedia links for all resources. This is an excellent way to learn how the API works.
 
 ### Hyperlinked resources
 The RDB API is a "hypermedia" API. This means that all resources will have a `url` property that contains the URL for its endpoint, and all related fields will also contain a `url` property with links to all related resources. These are meant to provide explicit URLs so that API clients don't need to construct URLs on their own, and to make the API much easier to navigate and use.
@@ -166,11 +169,11 @@ For example: `https://your-rdb-domain.com/api/v1/inventory/1035/?fields=id,seria
 
 ### Filtering of API Results
 
-The RDB API allows almost any top-level field in a resource to be used as a search filter to limit the results returned. The best way to see all filters available for each resource is to use the browsable API and click on the Filters button and see the resulting url query parameter that is created for each filter. However a basic example would look like this:
+The RDB API allows almost any top-level field in a resource to be used as a search filter to limit the results returned. The best way to see all filters available for each resource is to use the browsable API and click on the Filters button to see the resulting url query parameters that are created for each filter. A basic example would look like this:
 
 `https://your-rdb-domain.com/api/v1/inventory/?serial_number=2222-3333-4444-20001`
 
-This would return all Inventory resources that contain that serial number. 
+This would return all Inventory resources that contain that serial number.
 
 General filtering rules:
 * All text field filters in RDB use the "contain" search type by default. 
