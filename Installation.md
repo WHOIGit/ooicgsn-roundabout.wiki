@@ -1,6 +1,6 @@
-# Production Deployment
+## Production Deployment
 
-###Prerequisites
+### Prerequisites
 
 To deploy a production instance of Roundabout, you need to have the following items in place:
 
@@ -65,6 +65,4 @@ You should update these immediately after logging in the first time by clicking 
 
 ### Local Docker Development
 
-See detailed `cookiecutter-django Docker documentation`_.
-
-.. _`cookiecutter-django Docker documentation`: http://cookiecutter-django.readthedocs.io/en/latest/deployment-with-docker.html
+See detailed [cookiecutter-django documentation](http://cookiecutter-django.readthedocs.io/en/latest/deployment-with-docker.html)
