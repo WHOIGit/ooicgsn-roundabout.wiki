@@ -26,14 +26,15 @@ The RDB API is a "hypermedia" API. This means that all resources will have a `ur
 
 Example of standard resource response:
 
+```json
 {
     "id": 1035,
-    "url": "http://localhost:8000/api/v1/inventory/1035/",
+    "url": "http://your-rdb-domain.com:8000/api/v1/inventory/1035/",
     "serial_number": "12991-03",
     "old_serial_number": "12991-03",
     "part": "http://localhost:8000/api/v1/part-templates/parts/936/",
-    "location": "http://localhost:8000/api/v1/locations/77/",
-    "revision": "http://localhost:8000/api/v1/part-templates/revisions/832/",
+    "location": "http://your-rdb-domain.com:8000/api/v1/locations/77/",
+    "revision": "http://your-rdb-domain.com:8000/api/v1/part-templates/revisions/832/",
     "parent": null,
     "children": [],
     "build": null,
@@ -47,14 +48,15 @@ Example of standard resource response:
     "time_in_field": "0 days 0 hours 0 min",
     "calibration_events": [],
     "actions": [
-        "http://localhost:8000/api/v1/actions/4041/",
-        "http://localhost:8000/api/v1/actions/4040/"
+        "http://your-rdb-domain.com:8000/api/v1/actions/4041/",
+        "http://your-rdb-domain.com:8000/api/v1/actions/4040/"
     ],
     "fieldvalues": [
-        "http://localhost:8000/api/v1/user-defined-fields/field-values/784/"
+        "http://your-rdb-domain.com:8000/api/v1/user-defined-fields/field-values/784/"
     ],
     "inventory_deployments": []
 }
+```
 ### Dynamic loading of related resources
 By default, the RDB API doesn't load any nested data for related resources. This improves speed of API requests and eases the load on the RDB server as some of the tree structures in RDB can be especially resource intensive to retrieve. However, if a API user prefers to retrieve related data for a resource in a single request, they can user the `expand` query parameter to request the API to load specific nested data structures. For example:
 
