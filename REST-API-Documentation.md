@@ -193,4 +193,10 @@ The RDB API is paginated and returns 30 results per page. The `Link` header incl
 
 `Link: <https://your-rdb-domain.com/api/v1/inventory/?page=2>; rel="next", <https://your-rdb-domain.com/api/v1/inventory/?page=102>; rel="last"`
 
-This Link response header contains one or more Hypermedia link relations, the possible rel values are: "next", "last", "first", "prev". For more information on traversing paginated results, follow the [Github API guidelines](https://docs.github.com/en/free-pro-team@latest/rest/guides/traversing-with-pagination).
+This Link response header contains one or more Hypermedia link relations, the possible rel values are: "next", "last", "first", "prev". For more information on traversing paginated results, follow the [Github API guidelines](https://docs.github.com/en/free-pro-team@latest/rest/guides/traversing-with-pagination). Using Python Requests:
+
+`response.links`
+
+Returns dictionary of links header value which can easily parsed further using:
+
+`response.links['next']['url']`
