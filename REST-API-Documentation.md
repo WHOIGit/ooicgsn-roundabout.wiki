@@ -62,6 +62,100 @@ By default, the RDB API doesn't load any nested data for related resources. This
 
 `https://your-rdb-domain.com/api/v1/inventory/?expand=part`
 
+```json
+{
+    "id": 1035,
+    "url": "http://localhost:8000/api/v1/inventory/1035/",
+    "serial_number": "12991-03",
+    "old_serial_number": "12991-03",
+    "part": {
+        "id": 936,
+        "url": "http://localhost:8000/api/v1/part-templates/parts/936/",
+        "name": "CE MMP Extended Version (MMP-7-EXT)",
+        "revisions": [
+            "http://localhost:8000/api/v1/part-templates/revisions/832/"
+        ],
+        "part_type": "http://localhost:8000/api/v1/part-templates/part-types/4/",
+        "friendly_name": "CE McLane MMP",
+        "part_number": "3310-0003-00005",
+        "unit_cost": "0.00",
+        "refurbishment_cost": "0.00",
+        "note": "",
+        "user_defined_fields": [
+            "http://localhost:8000/api/v1/user-defined-fields/fields/18/",
+            "http://localhost:8000/api/v1/user-defined-fields/fields/20/",
+            "http://localhost:8000/api/v1/user-defined-fields/fields/21/",
+            "http://localhost:8000/api/v1/user-defined-fields/fields/17/",
+            "http://localhost:8000/api/v1/user-defined-fields/fields/13/",
+            "http://localhost:8000/api/v1/user-defined-fields/fields/22/",
+            "http://localhost:8000/api/v1/user-defined-fields/fields/19/",
+            "http://localhost:8000/api/v1/user-defined-fields/fields/4/",
+            "http://localhost:8000/api/v1/user-defined-fields/fields/6/",
+            "http://localhost:8000/api/v1/user-defined-fields/fields/5/",
+            "http://localhost:8000/api/v1/user-defined-fields/fields/12/",
+            "http://localhost:8000/api/v1/user-defined-fields/fields/14/",
+            "http://localhost:8000/api/v1/user-defined-fields/fields/25/",
+            "http://localhost:8000/api/v1/user-defined-fields/fields/24/",
+            "http://localhost:8000/api/v1/user-defined-fields/fields/23/",
+            "http://localhost:8000/api/v1/user-defined-fields/fields/26/",
+            "http://localhost:8000/api/v1/user-defined-fields/fields/28/",
+            "http://localhost:8000/api/v1/user-defined-fields/fields/15/",
+            "http://localhost:8000/api/v1/user-defined-fields/fields/10/",
+            "http://localhost:8000/api/v1/user-defined-fields/fields/11/"
+        ],
+        "cal_dec_places": 0,
+        "coefficient_name_events": [],
+        "coefficient_names": []
+    },
+    "location": "http://localhost:8000/api/v1/locations/77/",
+    "revision": "http://localhost:8000/api/v1/part-templates/revisions/832/",
+    "parent": null,
+    "children": [],
+    "build": null,
+    "assembly_part": null,
+    "assigned_destination_root": null,
+    "created_at": "2020-03-18T21:19:09.146301Z",
+    "updated_at": "2020-03-18T21:23:39.147358Z",
+    "test_result": null,
+    "test_type": null,
+    "flag": false,
+    "time_in_field": "0 days 0 hours 0 min",
+    "calibration_events": [],
+    "actions": [
+        "http://localhost:8000/api/v1/actions/4041/",
+        "http://localhost:8000/api/v1/actions/4040/"
+    ],
+    "fieldvalues": [
+        "http://localhost:8000/api/v1/user-defined-fields/field-values/784/"
+    ],
+    "inventory_deployments": []
+}
+```
+
 You can use dot notation to expand deeply nested resources as well:
 
 `https://your-rdb-domain.com/api/v1/inventory/?expand=part.part_type`
+
+```json
+{
+    "id": 1035,
+    "url": "http://localhost:8000/api/v1/inventory/1035/",
+    "serial_number": "12991-03",
+    "old_serial_number": "12991-03",
+    "part": {
+        "id": 936,
+        "url": "http://localhost:8000/api/v1/part-templates/parts/936/",
+        "name": "CE MMP Extended Version (MMP-7-EXT)",
+        "revisions": [
+            "http://localhost:8000/api/v1/part-templates/revisions/832/"
+        ],
+        "part_type": {
+            "id": 4,
+            "url": "http://localhost:8000/api/v1/part-templates/part-types/4/",
+            "name": "Instrument",
+            "parent": null,
+            "children": [
+                "http://localhost:8000/api/v1/part-templates/part-types/6/"
+            ],
+       }....
+```
