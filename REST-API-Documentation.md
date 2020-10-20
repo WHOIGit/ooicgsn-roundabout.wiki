@@ -33,7 +33,7 @@ If you access the API root in a web browser, you will get an HTML version of the
 ### Hyperlinked resources
 The RDB API is a "hypermedia" API. This means that all resources will have a `url` property that contains the URL for its endpoint, and all related fields will also contain a `url` property with links to all related resources. These are meant to provide explicit URLs so that API clients don't need to construct URLs on their own, and to make the API much easier to navigate and use.
 
-Example of standard Inventory resource response:
+Example of standard "Inventory" resource response:
 
 `https://your-rdb-domain.com/api/v1/inventory/1035/`
 
@@ -174,11 +174,11 @@ The RDB API allows almost any top-level field in a resource to be used as a sear
 
 `https://your-rdb-domain.com/api/v1/inventory/?serial_number=2222-3333-4444-20001`
 
-This would return all Inventory resources that contain that serial number.
+This would return all Inventory resources that match that serial number.
 
 General filtering rules:
 * All text field filters in RDB use the "contain" search type by default. 
-* All related resources can be filtered by their Primary Key id, and by a `fieldname__is_null` boolean filter
+* All related resources can be filtered by their Primary Key id - `?fieldname=1` - and by a `fieldname__is_null` boolean filter
 * Some related resources can also be filtered by specific nested fields. For example, Inventory can be be filtered by Part Number as well as the PK. These nested filters use the double underscore notation, ex: `?part__part_number=1234-1234`
 * All date fields can be filtered by both date match and a range. So for a date field such as `created_at`, you could filter by both `created_at` using the day you want to match or by the `created_at__range_after` and `created_at__range_before` parameters. Ex date format: `https://your-rdb-domain.com/api/v1/inventory/?created_at=2019-08-07`
 * Several RDB resources have a tree structure with "parent"/"children" fields. Any resource that has this tree structure also has some special filters: 
