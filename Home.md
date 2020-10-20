@@ -1,6 +1,6 @@
 ## Roundabout DB Documentation
 
-**A[OOI-CGSN](https://oceanobservatories.org/) / [WHOI](https://www.whoi.edu) project**
+**A [OOI-CGSN](https://oceanobservatories.org/) / [WHOI](https://www.whoi.edu) project**
 
 ## What is Roundabout DB?
 
