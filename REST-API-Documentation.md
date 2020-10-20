@@ -172,7 +172,7 @@ General filtering rules:
 * Some related resources can also be filtered by specific nested fields. For example, Inventory can be be filtered by Part Number as well as the PK. These nested filters use the double underscore notation, ex: `?part__part_number=1234-1234`
 * All date fields can be filtered by both date match and a range. So for a date field such as `created_at`, you could filter by both `created_at` using the day you want to match or by the `created_at__range_after` and `created_at__range_before` parameters. Ex date format: `https://your-rdb-domain.com/api/v1/inventory/?created_at=2019-08-07`
 * Several RDB resources have a tree structure with "parent"/"children" fields. Any resource that has this tree structure also has some special filters: 
-> `is_root` will limit the results to only top level items in the tree
+** `is_root` will limit the results to only top level items in the tree
 > `has_children` will limit the results to only items that have children
 > Ex. to get all root Locations: `https://your-rdb-domain.com/api/v1/locations/?is_root=true`
 > Ex. to get all Inventory items that are the root of an assembly: `https://your-rdb-domain.com/api/v1/inventory/?is_root=true&has_children=true`
