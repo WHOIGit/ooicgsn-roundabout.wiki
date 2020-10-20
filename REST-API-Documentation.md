@@ -24,7 +24,9 @@ You can issue a GET request to the root endpoint to get links to all the resourc
 ### Hyperlinked resources
 The RDB API is a "hypermedia" API. This means that all resources will have a `url` property that contains the URL for its endpoint, and all related fields will also contain a `url` property with links to all related resources. These are meant to provide explicit URLs so that API clients don't need to construct URLs on their own, and to make the API much easier to navigate and use.
 
-Example of standard resource response:
+Example of standard Inventory resource response:
+
+`https://your-rdb-domain.com/api/v1/inventory/1035/`
 
 ```json
 {
@@ -58,9 +60,10 @@ Example of standard resource response:
 }
 ```
 ### Dynamic loading of related resources
-By default, the RDB API doesn't load any nested data for related resources. This improves speed of API requests and eases the load on the RDB server as some of the tree structures in RDB can be especially resource intensive to retrieve. However, if a API user prefers to retrieve related data for a resource in a single request, they can user the `expand` query parameter to request the API to load specific nested data structures. For example:
 
-`https://your-rdb-domain.com/api/v1/inventory/?expand=part`
+By default, the RDB API doesn't load any nested data for related resources, it instead provides the hyperlinks to all resources. This improves speed of API requests and eases the load on the RDB server as some of the tree structures in RDB can be especially resource intensive to retrieve. However, if a API user prefers to retrieve related data for a resource in a single request, they can user the `expand` keyword to request the API to load specific nested data structures. Using the previous example:
+
+`https://your-rdb-domain.com/api/v1/inventory/1035/?expand=part`
 
 ```json
 {
@@ -116,7 +119,7 @@ By default, the RDB API doesn't load any nested data for related resources. This
 
 You can use dot notation to expand deeply nested resources as well:
 
-`https://your-rdb-domain.com/api/v1/inventory/?expand=part.part_type`
+`https://your-rdb-domain.com/api/v1/inventory/1035/?expand=part.part_type`
 
 ```json
 {
@@ -139,5 +142,27 @@ You can use dot notation to expand deeply nested resources as well:
             "children": [
                 "http://localhost:8000/api/v1/part-templates/part-types/6/"
             ],
-       }...
+       } etc.
 ```
+
+### Dynamic setting of fields (Sparse Fields)
+
+To further improve client performance, you can use either the `fields` or `omit` keywords to declare only the fields you want to include or to specify fields that should be excluded.
+
+For example: `http://localhost:8000/api/v1/inventory/1035/?fields=id,serial_number`
+
+```json
+{
+    "id": 1035,
+    "serial_number": "12991-03"
+}
+```
+
+### Filtering of API Results
+
+The RDB API allows almost any top-level field in a resource to be used as a search filter to limit the results returned. The best way to see all filters available for each resource is to use the browsable API and click on the Filters button and see the resulting url query parameter that is created for each filter. However a basic example would look like this:
+
+`http://localhost:8000/api/v1/inventory/?serial_number=2222-3333-4444-20001`
+
+This would return all Inventory resources that contain that serial number. All text field filters in RDB use the "contain" search type by default. All related resources can be filtered by their Primary Key id, but most can also be filtered by specific related fields by using the "__" double underscore format, such as:
+
