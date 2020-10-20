@@ -154,6 +154,7 @@ You can use dot notation to expand deeply nested resources as well:
             ],
        } etc.
 ```
+You can set `expand=~all` to automatically expand all fields that are available for expansion. This will take effect only for the top-level fields; if you need to also expand fields that are present on deeply nested models, then you will need to explicitly pass their values using dot notation.
 
 ### Dynamic setting of fields (Sparse Fields)
 
