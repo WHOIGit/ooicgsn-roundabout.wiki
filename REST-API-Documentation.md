@@ -197,6 +197,6 @@ This Link response header contains one or more Hypermedia link relations, the po
 
 `response.links`
 
-Returns dictionary of links header value which can easily parsed further using:
+Returns dictionary of links header value which can parsed further:
 
-`response.links['next']['url']`
+`response.links.get('next')`
