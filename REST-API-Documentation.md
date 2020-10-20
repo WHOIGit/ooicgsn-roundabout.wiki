@@ -31,12 +31,12 @@ Example of standard Inventory resource response:
 ```json
 {
     "id": 1035,
-    "url": "http://your-rdb-domain.com:8000/api/v1/inventory/1035/",
+    "url": "https://your-rdb-domain.com/api/v1/inventory/1035/",
     "serial_number": "12991-03",
     "old_serial_number": "12991-03",
-    "part": "http://localhost:8000/api/v1/part-templates/parts/936/",
-    "location": "http://your-rdb-domain.com:8000/api/v1/locations/77/",
-    "revision": "http://your-rdb-domain.com:8000/api/v1/part-templates/revisions/832/",
+    "part": "https://your-rdb-domain.com/api/v1/part-templates/parts/936/",
+    "location": "https://your-rdb-domain.com/api/v1/locations/77/",
+    "revision": "https://your-rdb-domain.com/api/v1/part-templates/revisions/832/",
     "parent": null,
     "children": [],
     "build": null,
@@ -50,11 +50,11 @@ Example of standard Inventory resource response:
     "time_in_field": "0 days 0 hours 0 min",
     "calibration_events": [],
     "actions": [
-        "http://your-rdb-domain.com:8000/api/v1/actions/4041/",
-        "http://your-rdb-domain.com:8000/api/v1/actions/4040/"
+        "https://your-rdb-domain.com/api/v1/actions/4041/",
+        "https://your-rdb-domain.com/api/v1/actions/4040/"
     ],
     "fieldvalues": [
-        "http://your-rdb-domain.com:8000/api/v1/user-defined-fields/field-values/784/"
+        "https://your-rdb-domain.com/api/v1/user-defined-fields/field-values/784/"
     ],
     "inventory_deployments": []
 }
@@ -68,32 +68,32 @@ By default, the RDB API doesn't load any nested data for related resources, it i
 ```json
 {
     "id": 1035,
-    "url": "http://localhost:8000/api/v1/inventory/1035/",
+    "url": "https://your-rdb-domain.com/api/v1/inventory/1035/",
     "serial_number": "12991-03",
     "old_serial_number": "12991-03",
     "part": {
         "id": 936,
-        "url": "http://localhost:8000/api/v1/part-templates/parts/936/",
+        "url": "https://your-rdb-domain.com/api/v1/part-templates/parts/936/",
         "name": "CE MMP Extended Version (MMP-7-EXT)",
         "revisions": [
-            "http://localhost:8000/api/v1/part-templates/revisions/832/"
+            "https://your-rdb-domain.com/api/v1/part-templates/revisions/832/"
         ],
-        "part_type": "http://localhost:8000/api/v1/part-templates/part-types/4/",
+        "part_type": "https://your-rdb-domain.com/api/v1/part-templates/part-types/4/",
         "friendly_name": "CE McLane MMP",
         "part_number": "3310-0003-00005",
         "unit_cost": "0.00",
         "refurbishment_cost": "0.00",
         "note": "",
         "user_defined_fields": [
-            "http://localhost:8000/api/v1/user-defined-fields/fields/18/",
-            "http://localhost:8000/api/v1/user-defined-fields/fields/20/"
+            "https://your-rdb-domain.com/api/v1/user-defined-fields/fields/18/",
+            "https://your-rdb-domain.com/api/v1/user-defined-fields/fields/20/"
         ],
         "cal_dec_places": 0,
         "coefficient_name_events": [],
         "coefficient_names": []
     },
-    "location": "http://localhost:8000/api/v1/locations/77/",
-    "revision": "http://localhost:8000/api/v1/part-templates/revisions/832/",
+    "location": "https://your-rdb-domain.com/api/v1/locations/77/",
+    "revision": "https://your-rdb-domain.com/api/v1/part-templates/revisions/832/",
     "parent": null,
     "children": [],
     "build": null,
@@ -107,11 +107,11 @@ By default, the RDB API doesn't load any nested data for related resources, it i
     "time_in_field": "0 days 0 hours 0 min",
     "calibration_events": [],
     "actions": [
-        "http://localhost:8000/api/v1/actions/4041/",
-        "http://localhost:8000/api/v1/actions/4040/"
+        "https://your-rdb-domain.com/api/v1/actions/4041/",
+        "https://your-rdb-domain.com/api/v1/actions/4040/"
     ],
     "fieldvalues": [
-        "http://localhost:8000/api/v1/user-defined-fields/field-values/784/"
+        "https://your-rdb-domain.com/api/v1/user-defined-fields/field-values/784/"
     ],
     "inventory_deployments": []
 }
@@ -124,23 +124,23 @@ You can use dot notation to expand deeply nested resources as well:
 ```json
 {
     "id": 1035,
-    "url": "http://localhost:8000/api/v1/inventory/1035/",
+    "url": "https://your-rdb-domain.com/api/v1/inventory/1035/",
     "serial_number": "12991-03",
     "old_serial_number": "12991-03",
     "part": {
         "id": 936,
-        "url": "http://localhost:8000/api/v1/part-templates/parts/936/",
+        "url": "https://your-rdb-domain.com/api/v1/part-templates/parts/936/",
         "name": "CE MMP Extended Version (MMP-7-EXT)",
         "revisions": [
-            "http://localhost:8000/api/v1/part-templates/revisions/832/"
+            "https://your-rdb-domain.com/api/v1/part-templates/revisions/832/"
         ],
         "part_type": {
             "id": 4,
-            "url": "http://localhost:8000/api/v1/part-templates/part-types/4/",
+            "url": "https://your-rdb-domain.com/api/v1/part-templates/part-types/4/",
             "name": "Instrument",
             "parent": null,
             "children": [
-                "http://localhost:8000/api/v1/part-templates/part-types/6/"
+                "https://your-rdb-domain.com/api/v1/part-templates/part-types/6/"
             ],
        } etc.
 ```
@@ -149,7 +149,7 @@ You can use dot notation to expand deeply nested resources as well:
 
 To further improve client performance, you can use either the `fields` or `omit` keywords to declare only the fields you want to include or to specify fields that should be excluded.
 
-For example: `http://localhost:8000/api/v1/inventory/1035/?fields=id,serial_number`
+For example: `https://your-rdb-domain.com/api/v1/inventory/1035/?fields=id,serial_number`
 
 ```json
 {
@@ -162,7 +162,13 @@ For example: `http://localhost:8000/api/v1/inventory/1035/?fields=id,serial_numb
 
 The RDB API allows almost any top-level field in a resource to be used as a search filter to limit the results returned. The best way to see all filters available for each resource is to use the browsable API and click on the Filters button and see the resulting url query parameter that is created for each filter. However a basic example would look like this:
 
-`http://localhost:8000/api/v1/inventory/?serial_number=2222-3333-4444-20001`
+`https://your-rdb-domain.com/api/v1/inventory/?serial_number=2222-3333-4444-20001`
 
-This would return all Inventory resources that contain that serial number. All text field filters in RDB use the "contain" search type by default. All related resources can be filtered by their Primary Key id, but most can also be filtered by specific related fields by using the "__" double underscore format, such as:
+This would return all Inventory resources that contain that serial number. 
+
+General filtering rules:
+* All text field filters in RDB use the "contain" search type by default. 
+* All related resources can be filtered by their Primary Key id, and by a `fieldname__is_null` boolean filter
+* Some related resources can also be filtered by specific nested fields. For example, Inventory can be be filtered by Part Number as well as the PK. These nested filters use the double underscore notation, ex: `?part__part_number=1234-1234`
+* All date fields can be filtered by both date match and a range. So for a date field such as `created_at`, you could filter by both `created_at` using the day you want to match or by the `created_at_range_after` and `created_at_range_before` parameters. Ex date format: `https://your-rdb-domain.com/api/v1/inventory/?created_at=2019-08-07`
 
