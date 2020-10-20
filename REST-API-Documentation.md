@@ -3,7 +3,7 @@
 ### Current Version: v1
 
 The RDB REST API is versioned, all requests to the API follow this structure:
-`https://your-rdb-domain.com/api/v1/`. The API is available as of RDB v1.6.
+`https://your-rdb-domain.com/api/v1/`. The API is available as of Roundabout v1.6.
 
 ### Schema
 
@@ -125,6 +125,7 @@ By default, the RDB API doesn't load any nested data for related resources, it i
     "inventory_deployments": []
 }
 ```
+Multiple related resources can be expanded by separating field names with a comma: `?expand=part,location,children`
 
 You can use dot notation to expand deeply nested resources as well:
 
@@ -185,3 +186,11 @@ General filtering rules:
     * `has_children` will limit the results to only items that have children
     * Ex. to get all root Locations: `https://your-rdb-domain.com/api/v1/locations/?is_root=true`
     * Ex. to get all Inventory items that are the root of an assembly: `https://your-rdb-domain.com/api/v1/inventory/?is_root=true&has_children=true`
+
+### Pagination
+
+The RDB API is paginated and returns 30 results per page. The `Link` header includes pagination information, ex:
+
+`Link: <https://your-rdb-domain.com/api/v1/inventory/?page=2>; rel="next", <https://your-rdb-domain.com/api/v1/inventory/?page=102>; rel="last"`
+
+This Link response header contains one or more Hypermedia link relations, the possible rel values are: "next", "last", "first", "prev". For more information on traversing paginated results, follow the [Github API guidelines](https://docs.github.com/en/free-pro-team@latest/rest/guides/traversing-with-pagination).
