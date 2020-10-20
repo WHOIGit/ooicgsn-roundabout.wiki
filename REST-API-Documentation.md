@@ -17,6 +17,50 @@ There are two ways to authenticate to the RDB API.
 `https://your-rdb-domain.com/api/v1/api-token-auth/`
 
 ### Root endpoint
-You can issue a GET request to the root endpoint to get links to all the resource endpints that the API supports:
+You can issue a GET request to the root endpoint to get links to all the resource categories that the API supports:
 
 `$ curl https://your-rdb-domain.com/api/v1/`
+
+### Hyperlinked resources
+The RDB API is a "hypermedia" API. This means that all resources will have a `url` property that contains the URL for its endpoint, and all related fields will also contain a `url` property with links to all related resources. These are meant to provide explicit URLs so that API clients don't need to construct URLs on their own, and to make the API much easier to navigate and use.
+
+Example of standard resource response:
+
+`{`
+    `"id": 1035,`
+    `"url": "http://localhost:8000/api/v1/inventory/1035/",`
+    `"serial_number": "12991-03",`
+    `"old_serial_number": "12991-03",`
+    `"part": "http://localhost:8000/api/v1/part-templates/parts/936/",`
+    `"location": "http://localhost:8000/api/v1/locations/77/",`
+    `"revision": "http://localhost:8000/api/v1/part-templates/revisions/832/",`
+    `"parent": null,`
+    `"children": [],`
+    `"build": null,`
+    `"assembly_part": null,`
+    `"assigned_destination_root": null,`
+    `"created_at": "2020-03-18T21:19:09.146301Z",`
+    `"updated_at": "2020-03-18T21:23:39.147358Z",`
+    `"test_result": null,`
+    `"test_type": null,`
+    `"flag": false,`
+    `"time_in_field": "0 days 0 hours 0 min",`
+    `"calibration_events": [],`
+    `"actions": [`
+        `"http://localhost:8000/api/v1/actions/4041/",`
+        `"http://localhost:8000/api/v1/actions/4040/"`
+    `],`
+    `"fieldvalues": [`
+        `"http://localhost:8000/api/v1/user-defined-fields/field-values/784/"`
+    `],`
+    `"inventory_deployments": []`
+`}`
+
+### Dynamic loading of related resources
+By default, the RDB API doesn't load any nested data for related resources. This improves speed of API requests and eases the load on the RDB server as some of the tree structures in RDB can be especially resource intensive to retrieve. However, if a API user prefers to retrieve related data for a resource in a single request, they can user the `expand` query parameter to request the API to load specific nested data structures. For example:
+
+`https://your-rdb-domain.com/api/v1/inventory/?expand=part`
+
+You can use dot notation to expand deeply nested resources as well:
+
+`https://your-rdb-domain.com/api/v1/inventory/?expand=part.part_type`
