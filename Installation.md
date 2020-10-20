@@ -1,11 +1,6 @@
-# Installation Instructions
+# Production Deployment
 
-============
-Production Deployment
-============
-
-Prerequisites
--------------
+###Prerequisites
 
 To deploy a production instance of Roundabout, you need to have the following items in place:
 
@@ -13,8 +8,8 @@ To deploy a production instance of Roundabout, you need to have the following it
 - Docker and Docker Compose installed on the server (`<https://docs.docker.com/compose/install/>`_)
 - Git installed on the server
 
-Environmental Variables
-^^^^^^^^^^^^^^^^^^^^^^^
+### Environmental Variables
+
 Roundabout relies heavily on environmental variables. The environmental variables include secrets like database usernames/passwords.
 These variable should NOT be kept in version control. The repository includes a ``.envs.example`` directory that you can use as
 a template to create your own ``.envs`` directory. **Roundabout requires this ".envs" directory to be in the application root level directory**.
@@ -34,8 +29,7 @@ In addition to standard Django variables, Roundabout uses some custom environmen
 1) If you want to enable basic Serial Number auto-generation, set the ``RDB_SERIALNUMBER_CREATE`` variable to ``True``. This will create Serial Numbers with a basic numeric pattern - "1, 2, 3, ... etc."
 2) If you want to use the Serial Number pattern recommended by OOI, then also set the ``RDB_SERIALNUMBER_OOI_DEFAULT_PATTERN`` variable to ``True``. This will create Serial Numbers with the following pattern: "Part Number" + "-20001, -20002, -20003, etc."
 
-NGINX Settings
-^^^^^^^^^^^^^^
+### NGINX Settings
 
 The Docker production deployment uses a NGINX container as a web server and proxy to the Django app. An example NGINX conf file (``nginx-example.conf.EXAMPLE``) is included in the ``/compose/production/nginx/`` directory that you can use as a template for HTTP or HTTPS deployment.
 
@@ -47,8 +41,7 @@ If using SSL, you also need to upload your SSL certificates to the the applicati
       - production_nginx:/var/log/nginx
       - ./.ssl/certs:/etc/ssl/certs/ # bind a local directory with the SSL certs <-- REMOVE THIS LINE
 
-Deployment Steps
-----------------
+### Deployment Steps
 
 1) Clone the repository to whatever directory on your server you want to use.
 2) Upload your NEW ``.envs`` directory and ``.ssl`` directory (if using) to the application root directory.
@@ -61,8 +54,7 @@ Deployment Steps
 
 4) You're done! Site should be available at whatever domain you specified in NGINX.
 
-Using Roundabout for the First Time
---------------------------------
+### Using Roundabout for the First Time
 
 Not that your site is up and running, you can login by clicking the "Sign In" link and using the default user credentials created when the site was spun up for the first time. These credentials are set in the ``.env/production/django`` file, and - unless you changed them before starting the site -- default to:
 
@@ -71,8 +63,7 @@ Not that your site is up and running, you can login by clicking the "Sign In" li
 
 You should update these immediately after logging in the first time by clicking the "My Profile" link.
 
-Local Docker Development
-^^^^^^^^^^^^^^^^^^^^^^^^
+### Local Docker Development
 
 See detailed `cookiecutter-django Docker documentation`_.
 
