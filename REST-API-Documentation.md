@@ -33,7 +33,7 @@ If you access the API root in a web browser, you will get an HTML version of the
 ### Hyperlinked resources
 The RDB API is a "hypermedia" API. This means that all resources will have a `url` property that contains the URL for its endpoint, and all related fields will also contain a `url` property with links to all related resources. These are meant to provide explicit URLs so that API clients don't need to construct URLs on their own, and to make the API much easier to navigate and use.
 
-Example of standard "Inventory" resource response:
+The default API response for all resources is a detailed representation that includes all attributes for that resource. Example of standard "Inventory" resource response:
 
 `https://your-rdb-domain.com/api/v1/inventory/1035/`
 
