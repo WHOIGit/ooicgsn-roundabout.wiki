@@ -207,6 +207,10 @@ Returns dictionary of links header value which can parsed further:
 
 ### Resources
 
-The RDB API was built using the [Django REST Framework] (https://www.django-rest-framework.org/) and the following third-party packages:
-* [Django REST - FlexFields] (https://github.com/rsinger86/drf-flex-fields)
-* [Django Filter] (https://github.com/carltongibson/django-filter)
+The RDB API was built using the [Django REST Framework](https://www.django-rest-framework.org/) and the following third-party packages:
+* [Django REST - FlexFields](https://github.com/rsinger86/drf-flex-fields)
+* [Django Filter](https://github.com/carltongibson/django-filter)
+
+For more general information on API design and functionality:
+* [Google API Design Guidelines](https://cloud.google.com/blog/products/application-development/api-design-why-you-should-use-links-not-keys-to-represent-relationships-in-apis)
+* [Best Practices for Designing a Pragmatic RESTful API](https://www.vinaysahni.com/best-practices-for-a-pragmatic-restful-api)
