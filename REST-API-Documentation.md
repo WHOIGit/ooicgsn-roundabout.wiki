@@ -193,7 +193,7 @@ General filtering rules:
 
 ### Pagination
 
-The RDB API is paginated and returns 30 results per page. The `Link` header includes pagination information, ex:
+The RDB API is paginated and returns 50 results per page. The `Link` header includes pagination information, ex:
 
 `Link: <https://your-rdb-domain.com/api/v1/inventory/?page=2>; rel="next", <https://your-rdb-domain.com/api/v1/inventory/?page=102>; rel="last"`
 
@@ -204,3 +204,9 @@ This Link response header contains one or more Hypermedia link relations, the po
 Returns dictionary of links header value which can parsed further:
 
 `response.links.get('next')`
+
+### Resources
+
+The RDB API was built using the [Django REST Framework] (https://www.django-rest-framework.org/) and the following third-party packages:
+* [Django REST - FlexFields] (https://github.com/rsinger86/drf-flex-fields)
+* [Django Filter] (https://github.com/carltongibson/django-filter)
