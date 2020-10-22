@@ -193,7 +193,7 @@ General filtering rules:
 
 ### Pagination
 
-The RDB API is paginated and returns 50 results per page. The `Link` header includes pagination information, ex:
+The RDB API is paginated and returns 30 results per page. The `Link` header includes pagination information, ex:
 
 `Link: <https://your-rdb-domain.com/api/v1/inventory/?page=2>; rel="next", <https://your-rdb-domain.com/api/v1/inventory/?page=102>; rel="last"`
 
