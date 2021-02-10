@@ -45,11 +45,11 @@ The Docker production deployment uses a NGINX container as a web server and prox
 
 If using SSL, you also need to upload your SSL certificates to the the application root level directory in a new ``/.ssl/certs/`` directory.  These will be copied into the NGINX container when Docker builds the containers.  This directory should also NOT be kept in version control. If you're not using SSL (you should really use SSL), comment out the following line in the production.yml file and update the NGINX conf file accordingly:
 
-.. code:: YAML
-
+```
     volumes:
       - production_nginx:/var/log/nginx
       - ./.ssl/certs:/etc/ssl/certs/ # bind a local directory with the SSL certs <-- REMOVE THIS LINE
+```
 
 ### Deployment Steps
 
@@ -57,16 +57,16 @@ If using SSL, you also need to upload your SSL certificates to the the applicati
 2) Upload your NEW ``.envs`` directory and ``.ssl`` directory (if using) to the application root directory.
 3) Run the following Docker Compose commands:
 
-.. code:: console
-
+```
     docker-compose -f production.yml build
     docker-compose -f production.yml up -d
+```
 
 4) You're done! Site should be available at whatever domain you specified in NGINX.
 
 ### Using Roundabout for the First Time
 
-Not that your site is up and running, you can login by clicking the "Sign In" link and using the default user credentials created when the site was spun up for the first time. These credentials are set in the ``.env/production/django`` file, and - unless you changed them before starting the site -- default to:
+Not that your site is up and running, you can login by clicking the "Sign In" link and using the default user credentials created when the site was spun up for the first time. These credentials are set in the ``.env/production/django`` file, and -- unless you changed them before starting the site -- default to:
 
 - Username: admin
 - Password: admin
