@@ -14,12 +14,12 @@ Roundabout relies heavily on environmental variables. The environmental variable
 These variable should NOT be kept in version control. The repository includes a ``.envs.example`` directory that you can use as
 a template to create your own ``.envs`` directory and files. **Roundabout requires this ".envs" directory to be in the application root level directory**. (ex. .envs/.production/.django)
 
-`
+```
 .envs/
   -- .production/
     -- .django
     -- .postgres
-`
+```
 
 The environmental variables include several standard required Django settings that you should update to your own values, including:
 
