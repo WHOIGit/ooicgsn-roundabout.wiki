@@ -12,11 +12,14 @@ To deploy a production instance of Roundabout, you need to have the following it
 
 Roundabout relies heavily on environmental variables. The environmental variables include secrets like database usernames/passwords.
 These variable should NOT be kept in version control. The repository includes a ``.envs.example`` directory that you can use as
-a template to create your own ``.envs`` directory and files. **Roundabout requires this ".envs" directory to be in the application root level directory**. (ex. .envs/.production/.django)
+a template to create your own ``.envs`` directory and files. **Roundabout requires this ".envs" directory to be in the application root level directory**. (ex. environmental variables file path: .envs/.production/.django)
 
 ```
 .envs/
   -- .production/
+    -- .django
+    -- .postgres
+  -- .local/
     -- .django
     -- .postgres
 ```
