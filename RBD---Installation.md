@@ -5,7 +5,7 @@
 To deploy a production instance of Roundabout, you need to have the following items in place:
 
 - A web server with ports 80 and 443 available
-- Docker and Docker Compose installed on the server - [link](https://docs.docker.com/compose/install)
+- Docker and Docker Compose installed on the server - [instructions](https://docs.docker.com/compose/install)
 - Git installed on the server
 
 ### Environmental Variables
